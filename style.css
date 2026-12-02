@@ -626,3 +626,15 @@ html:not(.gs) .q.open .a{height:auto}
 .pc b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:1.05;color:var(--ink)}
 .pc p{margin-top:12px;font-size:17px;line-height:1.5;color:var(--text);max-width:44ch}
 @media(max-width:900px){.parc{padding:88px var(--px)}.parc-grid{grid-template-columns:1fr}.pc{min-height:0;gap:32px}.pc-logo{height:84px}.pc p{font-size:16px}}
+
+/* programa: logos de quem realiza no lugar da nota */
+.bl-logos{display:flex;align-items:flex-end;gap:28px;flex-shrink:0}
+.bl-logos div{display:flex;flex-direction:column;gap:10px}
+.bl-logos div+div{padding-left:28px;border-left:1px solid var(--line)}
+.bl-logos small{font-size:12px;font-weight:500;color:var(--muted)}
+.bl-logos span{display:flex;align-items:center;gap:18px;height:40px}
+.bl-logos img{height:30px;width:auto}
+.bl-logos .bl-fiemg,.bl-logos .bl-unifei{height:40px}
+.bl-logos .bl-fap{height:28px}.bl-logos .bl-mg{height:30px}
+@media(max-width:1100px){.brandline{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.bl-logos{flex-wrap:wrap;gap:20px 22px}.bl-logos div+div{padding-left:0;border-left:0}.bl-logos div:last-child{flex-basis:100%}}
