@@ -27,6 +27,14 @@
     if(id==='#inscricao')setTimeout(()=>t.querySelector('input').focus({preventScroll:true}),1400);
   }));
 
+  // setores: setas passam os cartões no celular
+  const mos=$('.mosaic'),tiles=$$('.tile'),mN=$('#mosN'),mP=$('#mosPrev'),mX=$('#mosNext');
+  const mosI=()=>Math.round(mos.scrollLeft/(tiles[0].offsetWidth+12));
+  const mosUpd=()=>{const i=Math.min(tiles.length-1,mosI()),end=mos.scrollLeft+mos.clientWidth>=mos.scrollWidth-4;mN.textContent=(end?tiles.length:i+1)+' de '+tiles.length;mP.disabled=mos.scrollLeft<4;mX.disabled=end;};
+  mP.addEventListener('click',()=>mos.scrollBy({left:-(tiles[0].offsetWidth+12),behavior:'smooth'}));
+  mX.addEventListener('click',()=>mos.scrollBy({left:tiles[0].offsetWidth+12,behavior:'smooth'}));
+  mos.addEventListener('scroll',mosUpd,{passive:true});mosUpd();
+
   // benefícios: passar na lista troca a foto
   const ben=$$('#ben li'),bimg=$$('.bpanel .bp');
   const showB=i=>{ben.forEach((x,k)=>x.classList.toggle('on',k===i));bimg.forEach((x,k)=>x.classList.toggle('on',k===i));};
@@ -193,7 +201,7 @@
     // fechamento
     gsap.fromTo('.final-img img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
     gsap.from('.form',{y:30,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 50%'}});
-    gsap.from('.foot-card',{y:40,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.foot-card',start:'top 92%'}});
+    gsap.from('.foot-card',{autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.foot-card',start:'top 92%'}});
     gsap.fromTo('.giant',{yPercent:40},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom bottom',scrub:true}});
 
     addEventListener('load',()=>ScrollTrigger.refresh());
