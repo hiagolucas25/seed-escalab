@@ -178,15 +178,6 @@
       .from('.r-cut',{y:-16,autoAlpha:0,duration:.8},'-=.4')
       .from('.bank .row-cta',{y:16,autoAlpha:0,duration:.8},'-=.3');
 
-    // jornada: o caminho é percorrido conforme os cartões chegam
-    const cards=$$('.st'),steps=$$('#path li');
-    // o cartão de trás some enquanto o próximo cobre, para nunca aparecer por baixo
-    const sts=$$('.st'),stEnd='top 170px';if(innerWidth>900)sts.forEach((s,i)=>{if(sts[i+1])gsap.to(s,{autoAlpha:0,scale:.96,ease:'none',scrollTrigger:{trigger:sts[i+1],start:'top 70%',end:stEnd,scrub:true}});});
-    gsap.fromTo('#pFill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.stack',start:'top 60%',end:'bottom 60%',scrub:true}});
-    cards.forEach((c,i)=>{
-      ScrollTrigger.create({trigger:c,start:'top 62%',onEnter:()=>steps.forEach((s,k)=>s.classList.toggle('on',k<=i)),onLeaveBack:()=>steps.forEach((s,k)=>s.classList.toggle('on',k<=i-1||k===0))});
-      if(i<cards.length-1&&innerWidth>900)gsap.to(c,{scale:.96,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 85%',end:'top 30%',scrub:true}});});
-
     // escalab
     gsap.fromTo('.esc-ph img',{clipPath:'inset(0% 100% 0% 0% round 12px)'},{clipPath:'inset(0% 0% 0% 0% round 12px)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:'.esc',start:'top 72%'}});
     gsap.from('.esc-n div',{y:20,autoAlpha:0,duration:.9,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.esc-n',start:'top 88%'}});
@@ -229,3 +220,8 @@
     if(vis)run();else{clearTimeout(timer);left=Math.max(500,left-(Date.now()-start))}
   },{threshold:.35}).observe(sec);
 })();
+
+// jornada: a linha se desenha quando a seção aparece
+(()=>{const tl=document.getElementById('tl');if(!tl)return;
+  if(!('IntersectionObserver' in window)){tl.classList.add('in');return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tl.classList.add('in');io.disconnect();}}),{threshold:.3});io.observe(tl);})();
