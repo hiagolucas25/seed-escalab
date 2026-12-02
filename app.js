@@ -28,9 +28,9 @@
   }));
 
   // setores: setas passam os cartões no celular
-  const mos=$('.mosaic'),tiles=$$('.tile'),mN=$('#mosN'),mP=$('#mosPrev'),mX=$('#mosNext');
+  const mos=$('.mosaic'),tiles=$$('.tile'),mP=$('#mosPrev'),mX=$('#mosNext');
   const mosI=()=>Math.round(mos.scrollLeft/(tiles[0].offsetWidth+12));
-  const mosUpd=()=>{const i=Math.min(tiles.length-1,mosI()),end=mos.scrollLeft+mos.clientWidth>=mos.scrollWidth-4;mN.textContent=(end?tiles.length:i+1)+' de '+tiles.length;mP.disabled=mos.scrollLeft<4;mX.disabled=end;};
+  const mosUpd=()=>{const i=Math.min(tiles.length-1,mosI()),end=mos.scrollLeft+mos.clientWidth>=mos.scrollWidth-4;mP.disabled=mos.scrollLeft<4;mX.disabled=end;};
   mP.addEventListener('click',()=>mos.scrollBy({left:-(tiles[0].offsetWidth+12),behavior:'smooth'}));
   mX.addEventListener('click',()=>mos.scrollBy({left:tiles[0].offsetWidth+12,behavior:'smooth'}));
   mos.addEventListener('scroll',mosUpd,{passive:true});mosUpd();

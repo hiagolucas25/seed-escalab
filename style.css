@@ -20,6 +20,8 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+:focus:not(:focus-visible){outline:none}
+a,button{-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-weight:400;text-wrap:balance}
 p{text-wrap:pretty}
 .mega{font-family:var(--disp);font-size:clamp(52px,6.4vw,96px);line-height:1.02;letter-spacing:-.01em;padding-bottom:.06em}
@@ -60,8 +62,8 @@ p{text-wrap:pretty}
 .nav{position:fixed;z-index:var(--z-nav);top:24px;left:50%;width:calc(100% - 2*(var(--px) - 20px));height:76px;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 22px;border-radius:16px;background-color:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 1px 0 rgba(13,42,37,.05),0 10px 30px -18px rgba(13,42,37,.4);animation:navIn .9s var(--ease) .3s backwards;transition:width .7s var(--ease),height .7s var(--ease),top .7s var(--ease),border-radius .7s var(--ease),box-shadow .7s}
 @keyframes navIn{from{opacity:0;transform:translate(-50%,-12px)}}
 .nav.compact{top:14px;width:min(1000px,calc(100% - 32px));height:64px;border-radius:16px;padding-left:18px;box-shadow:0 1px 0 rgba(13,42,37,.05),0 16px 40px -20px rgba(13,42,37,.5)}
-.nav .lockup .mk,.nav .lockup .wd{transition:transform .7s var(--ease)}
-.nav.compact .lockup .mk,.nav.compact .lockup .wd{transform:scale(.9)}
+.nav .lockup{transform-origin:left center;transition:transform .7s var(--ease)}
+.nav.compact .lockup{transform:scale(.9)}
 .links{position:relative;display:flex;gap:28px;list-style:none}
 .links a{position:relative;display:block;padding:8px 0;font-size:15px;font-weight:500;color:var(--muted);transition:color .25s}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -509,20 +511,11 @@ html:not(.gs) .q.open .a{height:auto}
   .foot-card{padding:24px}
 }
 
-/* menu do celular */
-.mnav{padding:6px 22px 18px;animation:mIn .45s var(--ease)}
-@keyframes mIn{from{opacity:0;transform:translateY(-8px)}}
-.mnav a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1;color:var(--ink)}
-.mnav a::after{content:"";width:9px;height:9px;margin-right:4px;border-top:1.75px solid var(--green);border-right:1.75px solid var(--green);transform:rotate(45deg)}
-.mnav a:last-of-type{border-bottom:1px solid var(--line)}
-.mnav-note{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:var(--r-sm);background:var(--green-50);font-size:14px;font-weight:500;color:var(--forest)}
-.mnav-note i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(0,150,123,.2)}
 /* setas dos setores: só quando os cartões passam para o lado */
 .mos-nav{display:none}
 @media(max-width:700px){
   .hero-in{bottom:64px}
   .mos-nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:16px}
-  .mos-nav span{margin-right:auto;font-size:14px;font-weight:500;color:var(--muted)}
   .mos-b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--forest);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .25s,color .25s,opacity .25s}
   .mos-b:hover{background:var(--forest);color:#fff}
   .mos-b:disabled{opacity:.4;pointer-events:none}
@@ -544,4 +537,15 @@ html:not(.gs) .q.open .a{height:auto}
   #micro{display:none}
   .where-hint{order:3;margin:22px 0 0!important}
   .where-map{order:4;margin-top:12px}
+}
+
+.fc-logos img.unifei{height:40px}
+@media(max-width:900px){
+  .labs,.labs:has(.ph-empty){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .labs .ph-empty{display:flex}
+  .labs figure{gap:8px}
+  .labs figcaption{font-size:13px;gap:4px}
+  .labs figcaption b{font-size:14px}
+  .labs .ph{font-size:12px;text-align:center;padding:0 6px}
+  .lab-logo{height:14px}
 }
