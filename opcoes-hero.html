@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Escalab | Fotos do topo</title>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:40px;background:#F3F7F6;font-family:"General Sans",system-ui,sans-serif;color:#0D2A25}
+h1{font-size:28px;font-weight:600;margin:0 0 8px}p{margin:0 0 28px;color:#56706A}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+figure{margin:0}.f{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff}
+iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+figcaption{display:flex;justify-content:space-between;margin-top:10px;font-weight:600}
+figcaption a{color:#007A64}
+</style></head><body>
+<h1>Fotos para o topo</h1>
+<p>A turbina eólica continua salva como opção 1. Para abrir uma versão inteira, use o link de cada uma.</p>
+<div class="g">
+<figure><div class="f"><iframe src="index.html?topo=hero-eolica" loading="lazy"></iframe></div><figcaption>1. Turbinas eólicas (atual)<a href="index.html?topo=hero-eolica">Abrir</a></figcaption></figure>
+<figure><div class="f"><iframe src="index.html?topo=cava" loading="lazy"></iframe></div><figcaption>2. Mineração a céu aberto<a href="index.html?topo=cava">Abrir</a></figcaption></figure>
+<figure><div class="f"><iframe src="index.html?topo=usina-sol" loading="lazy"></iframe></div><figcaption>3. Siderúrgica ao pôr do sol<a href="index.html?topo=usina-sol">Abrir</a></figcaption></figure>
+<figure><div class="f"><iframe src="index.html?topo=hero-bh" loading="lazy"></iframe></div><figcaption>4. Belo Horizonte<a href="index.html?topo=hero-bh">Abrir</a></figcaption></figure>
+<figure><div class="f"><iframe src="index.html?topo=torres" loading="lazy"></iframe></div><figcaption>5. Linhas de transmissão<a href="index.html?topo=torres">Abrir</a></figcaption></figure>
+</div>
+<script>const fit=()=>document.querySelectorAll('.f').forEach(f=>f.querySelector('iframe').style.transform=`scale(${f.clientWidth/1440})`);addEventListener('resize',fit);fit();</script>
+</body></html>
