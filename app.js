@@ -40,6 +40,8 @@
     mapFig=$('.where-map'),svg=$('.where-map svg'),metro=$('#metro'),bhMark=$('#bhMark'),labG=$('#mlabels'),back=$('#mapBack');
   const regs=$$('.where-map .micro'),muns=$$('.where-map .mun'),NS='http://www.w3.org/2000/svg';let cur=null,timers=[];
   const desk=()=>innerWidth>900;
+  // no celular, ao escolher uma microrregião a tela leva até o mapa com a lista logo abaixo
+  const toMap=()=>{if(desk())return;const y=mapFig.getBoundingClientRect().top+scrollY-84;if(Math.abs(y-scrollY)<40)return;if(lenis)lenis.scrollTo(y,{duration:.9});else scrollTo({top:y,behavior:reduce?'auto':'smooth'});};
   const bbox=el=>{const b=el.getBBox(),p=Math.max(b.width,b.height)*.08;return [b.x-p,b.y-p,b.width+2*p,b.height+2*p];};
   // encaixa a área no mapa; com o painel aberto, reserva a faixa da direita para a lista
   const fit=([x,y,w,h],res=0)=>{const W=svg.clientWidth,H=svg.clientHeight||1,a=(W-res)/H;if(w/h>a){const n=w/a;y-=(n-h)/2;h=n;}else{const n=h*a;x-=(n-w)/2;w=n;}return [x,y,w*W/(W-res),h];};
@@ -63,7 +65,7 @@
       const lis=$$('#mpList li'),step=Math.max(45,Math.min(110,1400/mine.length)),t0=reduce?0:650;
       mine.forEach((m,i)=>timers.push(setTimeout(()=>{m.classList.add('lit');lis[i].classList.add('in');mpN.textContent=i+1;},reduce?0:t0+i*step)));
       lis.forEach(li=>{li.addEventListener('mouseenter',()=>hot(li.dataset.n,true));li.addEventListener('mouseleave',()=>hot(null,false));});}
-    zoom(el);};
+    zoom(el);if(c)toMap();};
   microBtns.forEach(b=>b.addEventListener('click',()=>pick(cur===b.dataset.c?null:b.dataset.c)));
   regs.forEach(g=>g.addEventListener('click',()=>{if(cur!==g.dataset.c)pick(g.dataset.c);}));
   // passar o mouse em um município mostra o nome
@@ -105,6 +107,7 @@
     document.documentElement.classList.add('gs');
     const hasSplit=!!window.SplitText;
     gsap.registerPlugin(ScrollTrigger,...(hasSplit?[SplitText]:[]));
+    ScrollTrigger.config({ignoreMobileResize:true});
 
     // rolagem suave
     if(window.Lenis){
@@ -123,8 +126,11 @@
       .from('.hero-row > *',{y:18,autoAlpha:0,duration:1,stagger:.1},.6)
       ;
     // parallax do topo: a foto desce mais devagar e o texto sobe e some
-    gsap.fromTo('.hero-bg',{scale:1,filter:'brightness(1)'},{scale:1.14,filter:'brightness(.55)',ease:'none',immediateRender:false,scrollTrigger:{trigger:'.about',start:'top 92%',end:'top top',scrub:true}});
-    gsap.to('.hero-in',{y:-80,autoAlpha:0,ease:'none',scrollTrigger:{trigger:'.about',start:'top 90%',end:'top 35%',scrub:true}});
+    // só no computador: no celular o topo rola normal, sem o texto se mexer
+    gsap.matchMedia().add('(min-width: 901px)',()=>{
+      gsap.fromTo('.hero-bg',{scale:1,filter:'brightness(1)'},{scale:1.14,filter:'brightness(.55)',ease:'none',immediateRender:false,scrollTrigger:{trigger:'.about',start:'top 92%',end:'top top',scrub:true}});
+      gsap.to('.hero-in',{y:-80,autoAlpha:0,ease:'none',scrollTrigger:{trigger:'.about',start:'top 90%',end:'top 35%',scrub:true}});
+    });
 
     // títulos
     $$('.t-xl').forEach(h=>{const t=hasSplit?SplitText.create(h,{type:'words'}).words:[h];
@@ -167,11 +173,11 @@
     // jornada: o caminho é percorrido conforme os cartões chegam
     const cards=$$('.st'),steps=$$('#path li');
     // o cartão de trás some enquanto o próximo cobre, para nunca aparecer por baixo
-    const sts=$$('.st');if(innerWidth>900)sts.forEach((s,i)=>{if(sts[i+1])gsap.to(s,{autoAlpha:0,scale:.96,ease:'none',scrollTrigger:{trigger:sts[i+1],start:'top 70%',end:'top 170px',scrub:true}});});
+    const sts=$$('.st'),stEnd='top 170px';if(innerWidth>900)sts.forEach((s,i)=>{if(sts[i+1])gsap.to(s,{autoAlpha:0,scale:.96,ease:'none',scrollTrigger:{trigger:sts[i+1],start:'top 70%',end:stEnd,scrub:true}});});
     gsap.fromTo('#pFill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.stack',start:'top 60%',end:'bottom 60%',scrub:true}});
     cards.forEach((c,i)=>{
       ScrollTrigger.create({trigger:c,start:'top 62%',onEnter:()=>steps.forEach((s,k)=>s.classList.toggle('on',k<=i)),onLeaveBack:()=>steps.forEach((s,k)=>s.classList.toggle('on',k<=i-1||k===0))});
-      if(i<cards.length-1)gsap.to(c,{scale:.96,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 85%',end:'top 30%',scrub:true}});});
+      if(i<cards.length-1&&innerWidth>900)gsap.to(c,{scale:.96,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 85%',end:'top 30%',scrub:true}});});
 
     // escalab
     gsap.fromTo('.esc-ph img',{clipPath:'inset(0% 100% 0% 0% round 12px)'},{clipPath:'inset(0% 0% 0% 0% round 12px)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:'.esc',start:'top 72%'}});
