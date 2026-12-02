@@ -575,3 +575,5 @@ html:not(.gs) .q.open .a{height:auto}
 }
 @media(min-width:901px) and (max-width:1100px){ul.micro{grid-template-columns:1fr}}
 .ate{display:block;font-family:var(--body);font-weight:500;font-size:max(15px,.26em);line-height:1;margin-bottom:.25em;opacity:.9}
+/* ordem: Grande BH (fundo claro) antes de Requisitos (fundo branco) */
+.where{background:var(--tint)}.where-map{background:#fff}.check{background:#fff}
