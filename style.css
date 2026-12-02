@@ -552,3 +552,5 @@ html:not(.gs) .q.open .a{height:auto}
 .labs .lab-unifei{height:14px;margin:2px 0}
 @media(max-width:900px){.labs .lab-unifei{height:11px}}
 @media(max-width:900px){.bp.g3{padding:28px 10px}.bp.g3 .bp-main{padding:0 14px}.bp.g3 .labs{max-width:none;gap:8px}.bp.g3 .labs img:not(.lab-logo),.bp.g3 .labs .ph{aspect-ratio:3/4}}
+.bp.g3 .labs .ph img.ph-logo{object-fit:contain;width:56%;height:auto;aspect-ratio:auto;border-radius:0;opacity:.9}
+@media(max-width:900px){.bp.g3 .labs{gap:0;margin:0 -10px;width:calc(100% + 20px)}.bp.g3 .labs img:not(.lab-logo):not(.ph-logo),.bp.g3 .labs .ph{border-radius:0}.bp.g3 .labs .ph{border:0;background:rgba(255,255,255,.08)}.bp.g3 .labs figcaption{padding:0 4px}}
