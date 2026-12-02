@@ -663,8 +663,8 @@ html:not(.gs) .q.open .a{height:auto}
 .ep{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:var(--r);background:var(--tint)}
 .ep img{height:46px;width:46px;object-fit:contain;flex:none}
 .ep div{flex:1;min-width:0}
-.ep b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
-.ep span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--muted)}
+.ep>div>b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.ep>div>span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--muted)}
 .ep .btn{height:40px;padding:0 14px;font-size:14px;gap:8px;flex:none}
 .ep .btn svg{width:16px;height:16px}
 .ep .btn:hover svg{transform:translate(2px,-2px)}
@@ -702,5 +702,4 @@ html:not(.gs) .q.open .a{height:auto}
 .ep-grid{align-items:stretch}
 .ep{align-items:center}
 .ep .btn{align-self:center}
-.ep .btn .bt{display:flex;align-items:center;height:1.25em;line-height:1.25em}
 .esc-parc{margin-top:40px}
