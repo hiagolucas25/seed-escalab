@@ -10,7 +10,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/Coolvetica-Rg.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/photos/hero-eolica.jpg" as="image">
-<link rel="preload" href="assets/logos/seed-parceiros.png" as="image">
+<link rel="preload" href="assets/logos/seed-parceiros.png?v=by" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
 </defs></svg>
 
 <nav class="nav" id="nav" aria-label="Principal">
-  <a href="#topo" class="lockup nav-logo" aria-label="Seed Escalab, início"><img src="assets/logos/seed-parceiros.png" alt="Seed Escalab com FIEMG Lab e UNIFEI"></a>
+  <a href="#topo" class="lockup nav-logo" aria-label="Seed Escalab, início"><img src="assets/logos/seed-parceiros.png?v=by" alt="Seed Escalab com FIEMG Lab e UNIFEI"></a>
   <ul class="links" id="links">
     <li><a href="#temas">Setores</a></li>
     <li><a href="#oferta">Benefícios</a></li>
@@ -159,6 +159,12 @@
   <div class="where-txt">
     <h2 class="t-xl">Onde é a Grande BH</h2>
     <p>O edital vale para a <b>Mesorregião Metropolitana de Belo Horizonte</b>: 105 municípios em 8 microrregiões. A startup precisa ter sede ou unidade em um deles até o início da aceleração.</p>
+    <div class="msearch" id="msearch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="mq" type="search" placeholder="Busque a cidade da sua startup" autocomplete="off" spellcheck="false" aria-label="Buscar cidade da Grande BH" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mqList">
+      <ul class="mq-list" id="mqList" role="listbox" hidden></ul>
+      <p class="mq-msg" id="mqMsg" aria-live="polite"></p>
+    </div>
     <ul class="micro" id="micro"><li><button type="button" data-c="Belo Horizonte" aria-pressed="false"><span>Belo Horizonte</span><em>24 municípios</em></button></li><li><button type="button" data-c="Sete Lagoas" aria-pressed="false"><span>Sete Lagoas</span><em>20 municípios</em></button></li><li><button type="button" data-c="Itabira" aria-pressed="false"><span>Itabira</span><em>18 municípios</em></button></li><li><button type="button" data-c="Conceição do Mato Dentro" aria-pressed="false"><span>Conceição do Mato Dentro</span><em>13 municípios</em></button></li><li><button type="button" data-c="Conselheiro Lafaiete" aria-pressed="false"><span>Conselheiro Lafaiete</span><em>12 municípios</em></button></li><li><button type="button" data-c="Itaguara" aria-pressed="false"><span>Itaguara</span><em>9 municípios</em></button></li><li><button type="button" data-c="Pará de Minas" aria-pressed="false"><span>Pará de Minas</span><em>5 municípios</em></button></li><li><button type="button" data-c="Ouro Preto" aria-pressed="false"><span>Ouro Preto</span><em>4 municípios</em></button></li></ul>
   </div>
   <figure class="where-map">
@@ -319,7 +325,7 @@
   <div class="foot-card">
     <div class="fc-grid">
       <div class="fc-brand">
-        <a href="#topo" class="fc-lockup" aria-label="Seed Escalab, início"><img src="assets/logos/seed-parceiros.png" alt="Seed Escalab com FIEMG Lab e UNIFEI"></a>
+        <a href="#topo" class="fc-lockup" aria-label="Seed Escalab, início"><img src="assets/logos/seed-parceiros.png?v=by" alt="Seed Escalab com FIEMG Lab e UNIFEI"></a>
         <p>Seleção e aceleração de startups de descarbonização na Grande BH</p>
       </div>
       <nav class="fc-col" aria-label="Programa"><b>Programa</b><a href="#temas">Setores</a><a href="#oferta">Benefícios</a><a href="#grandebh">Grande BH</a><a href="#selecao">Requisitos</a><a href="#jornada">Jornada</a><a href="#duvidas">Dúvidas</a></nav>

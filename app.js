@@ -73,13 +73,45 @@
       mine.forEach((m,i)=>timers.push(setTimeout(()=>{m.classList.add('lit');lis[i].classList.add('in');mpN.textContent=i+1;},reduce?0:t0+i*step)));
       lis.forEach(li=>{li.addEventListener('mouseenter',()=>hot(li.dataset.n,true));li.addEventListener('mouseleave',()=>hot(null,false));});}
     zoom(el);if(c)toMap();};
-  microBtns.forEach(b=>b.addEventListener('click',()=>pick(cur===b.dataset.c?null:b.dataset.c)));
-  regs.forEach(g=>g.addEventListener('click',()=>{if(cur!==g.dataset.c)pick(g.dataset.c);}));
+  microBtns.forEach(b=>b.addEventListener('click',()=>{clearFound();pick(cur===b.dataset.c?null:b.dataset.c);}));
+  regs.forEach(g=>g.addEventListener('click',()=>{if(cur!==g.dataset.c){clearFound();pick(g.dataset.c);}}));
   // passar o mouse em um município mostra o nome
   muns.forEach(m=>{m.addEventListener('mousemove',e=>{const r=mapFig.getBoundingClientRect();tip.hidden=false;tip.textContent=m.dataset.n;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';hot(m.dataset.n,true);
       const li=$$('#mpList li').find(l=>l.dataset.n===m.dataset.n);if(li)li.scrollIntoView({block:'nearest'});});
     m.addEventListener('mouseleave',()=>{tip.hidden=true;hot(null,false);});});
-  back.addEventListener('click',()=>pick(null));
+  back.addEventListener('click',()=>{pick(null);clearFound();});
+
+  // busca: a pessoa digita a cidade, escolhe na lista e o mapa vai até ela
+  const mq=$('#mq'),mqL=$('#mqList'),mqM=$('#mqMsg');
+  const sem=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const TODAS=Object.entries(MUN).flatMap(([c,l])=>l.map(n=>({n,c,k:sem(n)}))).sort((a,b)=>a.n.localeCompare(b.n,'pt'));
+  let found=null,ftimer=null,act=-1,res=[];
+  function clearFound(){clearTimeout(ftimer);if(found)found.classList.remove('found');found=null;tip.hidden=true;}
+  const showTip=m=>{const b=m.getBBox(),pt=svg.createSVGPoint();pt.x=b.x+b.width/2;pt.y=b.y+b.height/2;
+    const sp=pt.matrixTransform(svg.getScreenCTM()),r=mapFig.getBoundingClientRect();
+    tip.hidden=false;tip.textContent=m.dataset.n;tip.style.left=(sp.x-r.left)+'px';tip.style.top=(sp.y-r.top)+'px';};
+  const closeL=()=>{mqL.hidden=true;mq.setAttribute('aria-expanded','false');act=-1;};
+  const goCity=o=>{closeL();mq.value=o.n;clearFound();
+    mqM.textContent=`${o.n} está na Grande BH, na microrregião de ${o.c}`;mqM.className='mq-msg ok';
+    pick(o.c);const m=muns.find(x=>x.dataset.n===o.n);if(!m)return;
+    found=m;m.classList.add('found');
+    ftimer=setTimeout(()=>{showTip(m);const li=$$('#mpList li').find(l=>l.dataset.n===o.n);if(li){li.classList.add('hot','in');li.scrollIntoView({block:'nearest'});}},reduce?0:1200);};
+  const mark=(t,q)=>{const i=sem(t).indexOf(q);return i<0?t:t.slice(0,i)+'<b>'+t.slice(i,i+q.length)+'</b>'+t.slice(i+q.length);};
+  const render=()=>{const q=sem(mq.value);mqM.textContent='';mqM.className='mq-msg';
+    if(!q){closeL();return;}
+    res=TODAS.filter(o=>o.k.includes(q)).sort((a,b)=>(b.k.startsWith(q)-a.k.startsWith(q))).slice(0,6);
+    if(!res.length){closeL();mqM.textContent='Essa cidade não está na Grande BH. Dá para participar abrindo uma unidade em um dos 105 municípios até a aceleração';mqM.className='mq-msg no';return;}
+    act=0;mqL.innerHTML=res.map((o,i)=>`<li role="option" id="mq${i}" aria-selected="${i===0}" data-i="${i}"><span>${mark(o.n,q)}</span><em>${o.c}</em></li>`).join('');
+    mqL.hidden=false;mq.setAttribute('aria-expanded','true');mq.setAttribute('aria-activedescendant','mq0');};
+  const setAct=i=>{act=(i+res.length)%res.length;$$('#mqList li').forEach((li,k)=>li.setAttribute('aria-selected',k===act));mq.setAttribute('aria-activedescendant','mq'+act);};
+  mq.addEventListener('input',render);
+  mq.addEventListener('focus',()=>{if(mq.value&&!found)render();});
+  mq.addEventListener('keydown',e=>{if(mqL.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();setAct(act+1);}else if(e.key==='ArrowUp'){e.preventDefault();setAct(act-1);}
+    else if(e.key==='Enter'){e.preventDefault();if(res[act])goCity(res[act]);}else if(e.key==='Escape')closeL();});
+  mqL.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();goCity(res[+li.dataset.i]);}});
+  mq.addEventListener('blur',()=>setTimeout(closeL,120));
+  mq.addEventListener('search',()=>{if(!mq.value){closeL();clearFound();mqM.textContent='';}});
   zoom(metro,false);
   addEventListener('resize',()=>zoom(cur?regs.find(g=>g.dataset.c===cur):metro,false));
 
