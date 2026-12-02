@@ -578,3 +578,7 @@ html:not(.gs) .q.open .a{height:auto}
 /* ordem: Grande BH (fundo claro) antes de Requisitos (fundo branco) */
 .where{background:var(--tint)}.where-map{background:#fff}.check{background:#fff}
 .fc-lockup{display:inline-block}.fc-lockup img{height:46px;width:auto;max-width:100%}
+/* logo oficial: Seed com FIEMG Lab e UNIFEI */
+.nav-logo img{height:38px;width:auto;display:block}
+@media(max-width:560px){.nav-logo img{height:26px}}
+@media(max-width:420px){.nav-logo img{height:22px}.nav{gap:8px}}
