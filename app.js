@@ -207,3 +207,25 @@
     addEventListener('load',()=>ScrollTrigger.refresh());
   }
 })();
+
+/* plataforma: troca das telas */
+(function(){
+  const sec=document.getElementById('plataforma');if(!sec)return;
+  const tabs=[...sec.querySelectorAll('.pl-tab')],shots=[...sec.querySelectorAll('.pl-shot')],cap=document.getElementById('plCap');
+  const T=6000;let i=0,timer=null,vis=false,left=T,start=0;
+  function show(n,user){
+    i=(n+shots.length)%shots.length;
+    tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+    shots.forEach((s,k)=>s.classList.toggle('on',k===i));
+    const b=tabs[i].querySelector('.pl-prog');b.style.animation='none';b.offsetWidth;b.style.animation='';
+    if(cap)cap.textContent=tabs[i].querySelector('span').textContent;
+    if(user&&innerWidth<=900)tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    left=T;run();
+  }
+  function run(){clearTimeout(timer);if(!vis)return;start=Date.now();timer=setTimeout(()=>show(i+1),left)}
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>show(k,true)));
+  new IntersectionObserver(([e])=>{
+    vis=e.isIntersecting;sec.classList.toggle('paused',!vis);
+    if(vis)run();else{clearTimeout(timer);left=Math.max(500,left-(Date.now()-start))}
+  },{threshold:.35}).observe(sec);
+})();
