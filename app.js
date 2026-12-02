@@ -24,7 +24,6 @@
     const id=a.getAttribute('href');if(id==='#')return;const t=$(id);if(!t)return;e.preventDefault();
     const off=id==='#topo'||t.tagName==='SECTION'?0:-96;
     if(lenis)lenis.scrollTo(t,{offset:off,duration:1.4});else scrollTo({top:t.getBoundingClientRect().top+scrollY+off,behavior:reduce?'auto':'smooth'});
-    if(id==='#inscricao')setTimeout(()=>t.querySelector('input').focus({preventScroll:true}),1400);
   }));
 
   // setores: setas passam os cartões no celular
@@ -100,13 +99,6 @@
   qs.forEach(q=>q.querySelector('button').addEventListener('click',()=>{const o=!q.classList.contains('open');qs.forEach(x=>x!==q&&x.classList.contains('open')&&setQ(x,false));setQ(q,o);}));
   setQ(qs[0],true);
 
-  // formulário (envio ainda não conectado)
-  const form=$('#inscricao'),note=$('#note');
-  form.addEventListener('submit',e=>{e.preventDefault();
-    const bad=[...form.elements].find(el=>el.name&&(!el.value.trim()||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))));
-    if(bad){note.textContent='Confira o campo '+bad.previousElementSibling.textContent.toLowerCase();bad.focus();return;}
-    // TODO: enviar para o sistema de inscrição
-    note.textContent='Pronto. Enviamos o link da inscrição completa para o seu e-mail';form.reset();});
 
   if(reduce)return;
   (function wait(n){if(window.gsap&&window.ScrollTrigger)return init();if(n<60)setTimeout(()=>wait(n+1),200);})(0);
@@ -191,7 +183,7 @@
 
     // fechamento
     gsap.fromTo('.final-img img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
-    gsap.from('.form',{y:30,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 50%'}});
+    gsap.from('.fin-cta',{y:30,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 50%'}});
     gsap.from('.foot-card',{autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'.foot-card',start:'top 92%'}});
     gsap.fromTo('.giant',{yPercent:40},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom bottom',scrub:true}});
 
