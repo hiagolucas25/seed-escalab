@@ -82,7 +82,7 @@ p{text-wrap:pretty}
 .hero-in{position:absolute;z-index:2;left:var(--px);right:var(--px);bottom:clamp(40px,8vh,80px)}
 .hero .mega{color:#fff}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:22px}
-.sub{font-size:18px;line-height:1.5;color:rgba(255,255,255,.92);max-width:38ch}
+.sub{font-size:18px;line-height:1.5;color:rgba(255,255,255,.92);max-width:56ch}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
 .hero-shade{position:absolute;z-index:3;inset:0;background:var(--forest-d);opacity:0;pointer-events:none}
 main>section,main>footer{position:relative;z-index:1}
