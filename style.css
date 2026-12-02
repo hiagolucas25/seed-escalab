@@ -697,3 +697,10 @@ html:not(.gs) .q.open .a{height:auto}
 .mq-msg.no{color:var(--muted)}
 .where-map .mun.found{fill:var(--mint)!important;stroke:#fff;stroke-width:1.5}
 @media(max-width:900px){.msearch{order:2;max-width:none;margin:20px 0 0}}
+
+/* parceiros: cartões com a mesma altura e botão alinhado */
+.ep-grid{align-items:stretch}
+.ep{align-items:center}
+.ep .btn{align-self:center}
+.ep .btn .bt{display:flex;align-items:center;height:1.25em;line-height:1.25em}
+.esc-parc{margin-top:40px}
