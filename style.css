@@ -326,6 +326,7 @@ html:not(.gs) .q.open .a{height:auto}
 .fc-logos{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap}
 .fc-logos img{height:24px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .fc-logos img.fap{height:32px}
+.fc-logos img.fiemg{height:30px}
 .fc-logos img:hover{filter:none;opacity:1}
 .fc-logos span{font-weight:600;font-size:14px;color:var(--muted)}
 .social{display:flex;gap:8px}
